@@ -1,0 +1,9 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private Interview Preparation Collateral
+interview_preparation.html
+preparation*.html
+*.bat

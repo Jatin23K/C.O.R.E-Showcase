@@ -9,14 +9,14 @@
 
 ## Executive Problem & Engineering Solution
 
-* **The Problem It Kills:** Cloud AI Surveillance, Vendor Lock-in & Explosive Token Inefficiency.
-  * **The Reality:** Sending 100% of user queries to cloud frontier LLMs (OpenAI, Anthropic) costs thousands of dollars a month, leaks proprietary data to third-party servers, and creates total failure if the device loses internet access.
-  * **How Naive Engineers Fail:** They either route everything through expensive cloud APIs or try to run slow, massive 70B models locally that freeze hardware and drain batteries.
-  * **The Architectural Solution:** A 3-Tier Execution Waterfall:
-    * **Tier 0:** Deterministic Regex Reflex ($< 15\text{ms}$, 0 tokens, $0 cost).
-    * **Tier 1:** Local Quantized Edge Model (Qwen 1.5B on device, 0 API cost, 100% offline).
-    * **Tier 2:** Bounded Cloud Foundation LLM (only invoked when reasoning depth exceeds edge capacity).
-  * **The Impact:** **100% data sovereignty**, zero token waste on reflex tasks, and guaranteed offline survival.
+* **The Problem It Targets:** Cloud AI Surveillance, Vendor Lock-in & Token Inefficiency.
+  * **The Reality:** Sending 100% of personal queries to cloud frontier LLMs leaks private context to third-party servers, racks up recurring API costs, and breaks whenever a device loses internet access.
+  * **How Naive Architectures Fail:** They either route every trivial command through expensive cloud APIs or try to run massive models directly on phones that OOM, overheat, and drain batteries.
+  * **The Architectural Direction (3-Tier Execution Waterfall):**
+    * **Tier 0:** Deterministic Regex Reflex (`< 15ms` target, 0 tokens, $0 API cost).
+    * **Tier 1:** Local Quantized Edge / Central-Node Model (local-first offloading on personal hardware, zero API cost).
+    * **Tier 2:** Bounded Cloud Foundation LLM (invoked only when reasoning depth exceeds local capacity).
+  * **Design Goal:** Progressive local-first sovereignty across 3 phases — reducing cloud API dependency in Phase 1 via reflex/local routing, shifting routine workloads to an always-on local Central Node in Phase 2, and scaling to multi-user isolated household infrastructure in Phase 3.
 
 ---
 
@@ -34,9 +34,9 @@ Two client concepts. One encrypted device-to-device mesh design. No third-party 
 
 ---
 
-## 🏛️ The Umbrella Ecosystem
+## 🏛️ The Umbrella Ecosystem (Target Phase 2–3 Architecture)
 
-C.O.R.E. serves as the central runtime and sovereign orchestration layer connecting modular services, automations, and specialized ML engines:
+C.O.R.E. is designed as an extensible umbrella runtime where **conversational memory** and **shared factual knowledge** are intentionally separated, and standalone capabilities attach via **pluggable injection points** as the system matures across phases:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -44,17 +44,18 @@ C.O.R.E. serves as the central runtime and sovereign orchestration layer connect
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
 │                      ┌──────────────────────────────────────────────────────────────┐  │
-│                      │ [ CORE ENGINE PILLARS ]                                      │  │
+│                      │ [ SEPARATED MEMORY & KNOWLEDGE PILLARS ]                     │  │
 │                      │ ┌──────────────────────────┐  ┌───────────────────────────┐  │  │
 │                      │ │   C.O.R.E. Memory Engine │  │         A.X.I.O.M.        │  │  │
-│                      │ │  BEHAVIORAL DECAY & SYNC │  │  OMNIMODAL RAG LIBRARY    │  │  │
+│                      │ │  CONVERSATIONAL LIFECYCLE│  │  MULTI-USER RAG + RBAC    │  │  │
+│                      │ │       (Phase 2)          │  │         (Phase 3)         │  │  │
 │                      │ └──────────────────────────┘  └───────────────────────────┘  │  │
 │        ( 00 )        │                                                              │  │
 │       C.O.R.E.       ├──────────────────────────────────────────────────────────────┤  │
-│  CENTRAL ORCHESTRATOR│ [ APPLIED CAPABILITIES ]                                     │  │
+│   UMBRELLA RUNTIME   │ [ PLUGGABLE CAPABILITIES — VIA INJECTION POINTS (Phase 2+) ] │  │
 │                      │ ┌──────────────────────────┐  ┌───────────────────────────┐  │  │
 │                      │ │       TLDR Shield        │  │       LaunchMintAI        │  │  │
-│                      │ │ GROUNDED LEGAL NLP & RISK │  │ XGBOOST SURVIVAL & ML     │  │  │
+│                      │ │ GROUNDED LEGAL NLP & RISK │  │ STARTUP SURVIVAL & ML     │  │  │
 │                      │ └──────────────────────────┘  └───────────────────────────┘  │  │
 │                      │ ┌─────────────────────────────────────────────────────────┐  │  │
 │                      │ │                    Future Expansion                     │  │  │
@@ -64,17 +65,19 @@ C.O.R.E. serves as the central runtime and sovereign orchestration layer connect
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **[TLDR Shield](https://github.com/Jatin23K/TLDR-Shield)** — The *Grounded Legal NLP & Risk Classifier*. Scans policy documents and privacy risks across 6 pillars with 94.0% deep precision and deterministic DOM verification.
-2. **[LaunchMintAI](https://github.com/Jatin23K/LaunchMintAI)** — The *Startup Survival & Quantitative ML Engine*. Evaluates startup survival using a leak-free XGBoost model ($ROC\text{-}AUC = 0.8512$ on 189k records) and vectorized Monte Carlo simulations.
-3. **C.O.R.E. Memory Intelligence** — A separate Applied Data Science project that explores lifecycle classification and storage-cost optimization for a future C.O.R.E. memory subsystem. Its empirical metrics do not represent the completeness of the C.O.R.E. ecosystem.
-4. **[A.X.I.O.M.](https://github.com/Jatin23K/A.X.I.O.M)** — The *Enterprise Omnimodal RAG Architecture Specification*. Its multimodal retrieval and cache figures are designed targets, not measured C.O.R.E. production results.
+1. **C.O.R.E. Memory Intelligence *(Phase 2 — Conversational Memory)*:** A separate Applied Data Science project exploring lifecycle classification (`KEEP/DECAY/BIN`) and storage optimization for conversational memory. Kept strictly separate from factual document RAG.
+2. **[A.X.I.O.M.](https://github.com/Jatin23K/A.X.I.O.M) *(Phase 3 — Multi-User Omnimodal RAG & RBAC)*:** Enterprise omnimodal RAG architecture RFC. Intentionally deferred to Phase 3 because single-user Phase 1–2 deployments do not require multi-tenant RBAC isolation; A.X.I.O.M. activates once multiple household users share the Central Node.
+3. **[TLDR Shield](https://github.com/Jatin23K/TLDR-Shield) *(Pluggable Capability — Phase 2+ Injection Point)*:** Standalone grounded legal NLP & privacy risk classifier designed to attach to C.O.R.E. as an extended capability.
+4. **[LaunchMintAI](https://github.com/Jatin23K/LaunchMintAI) *(Pluggable Capability — Phase 2+ Injection Point)*:** Standalone startup survival & quantitative market intelligence engine designed to attach to C.O.R.E. as an extended capability.
 
 ---
 
 ## System Phases & Status
 
-**Phase 1 — Field Testing · Incomplete / Hardware Constrained**
-The C.O.R.E. concept and selected client flows are under field testing. Phase 1 is not complete: mobile inference, background execution, battery, thermal behavior, and network reliability impose active hardware and platform limits. This public repository documents the representation and design of the system; it is not proof that the complete ecosystem is prototype-ready.
+### Phase 1 — Current · Single-User 2-Node Field Testing (Incomplete / Hardware Constrained)
+* **Topology:** **1 user · 2 nodes** — Android mobile (`JAMES`) + Windows desktop (`DAVID`) connected directly over an encrypted Tailscale P2P mesh.
+* **Inference:** Reduces cloud API load via Tier 0 Regex Reflex + local edge fallback, while cloud APIs remain an explicit dependency for heavy reasoning.
+* **Boundary:** Neither the Central Node, C.O.R.E. Memory Management, pluggable injection points, nor A.X.I.O.M. are active in Phase 1. Mobile inference, battery, thermals, and network reliability impose active hardware limits.
 
 | Component | Status | Implementation Details |
 |---|---|---|
@@ -85,8 +88,13 @@ The C.O.R.E. concept and selected client flows are under field testing. Phase 1 
 | Model Adapter & Normalizer | ◇ Design specification | `ModelAdapter` + `SchemaNormalizer`; regression criteria are defined for future implementation validation |
 | Ephemeral Vault Security | ◇ Security design | RAM-only key and heartbeat-zeroization model; requires implementation and adversarial validation |
 
-**Phase 2 — Sovereign Ecosystem · Specification Designed**
-Scaling toward a dedicated Always-On Central Node (Standalone Hardware Host) managing the master Qdrant index, Risk-Gated cross-device command dispatcher, Home Assistant / MQTT IoT protocol bus, and auxiliary remote compute nodes.
+### Phase 2 — Architecture Designed · Single-User Always-On Central Node & Umbrella Activation
+* **Topology:** **1 user · >2 nodes** (Mobile + PC + Home Hub + peripherals) anchored by an **always-on headless Central Node** (e.g., 48–64 GB unified-memory Mac Mini / local server, horizontally scalable to 2+ nodes if workload demands) running a capable local open-source model 24/7.
+* **Capabilities Activated:** Local-first offloading handles routine intelligence on the Central Node (reserving cloud APIs strictly for peak frontier reasoning). Activates **C.O.R.E. Memory Management** (conversational lifecycle) and **pluggable injection points** for standalone modules (`TLDR Shield`, `LaunchMintAI`). *No A.X.I.O.M./RBAC yet—single-user deployments do not require multi-tenant access control.*
+
+### Phase 3 — Architecture Designed · Multi-User Household Mesh & A.X.I.O.M. Activation
+* **Topology:** **3–4 users** (small family), **~12–15 total nodes** across multiple floors (not all active simultaneously) sharing the horizontally scalable Central Node cluster (1–2+ Mac Minis as compute/RAM requires).
+* **Capabilities Activated:** **A.X.I.O.M.** activates here—once multiple users share the Central Node, 2-Checkpoint RBAC, clearance isolation, `PolicyEpoch` caching, and omnimodal RAG become mandatory. Expands ambient/biometric inputs via mobile-synced wearables (smart ring, Pavlok sleep/habit band).
 
 ---
 
@@ -121,6 +129,7 @@ One React shell. One Python backend. Red → Green visual confirmation accompani
 |---|---|
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Topology, Execution Depth Engine, ModelAdapter abstraction, and trade-offs |
 | [MEMORY_PIPELINE.md](./docs/MEMORY_PIPELINE.md) | Proposed separation of local behavioral memory and shared factual knowledge |
+| [CORE_MEMORY_AT_SCALE.md](./docs/CORE_MEMORY_AT_SCALE.md) | Scaling conversational memory lifecycle across distributed nodes |
 | [EPHEMERAL_VAULT_SECURITY.md](./docs/EPHEMERAL_VAULT_SECURITY.md) | Proposed Tailscale heartbeat, RAM-only key, and offline isolation model |
 | [PERSONA_ENGINE.md](./docs/PERSONA_ENGINE.md) | Dual-persona backend engine — JAMES/JANIE and DAVID/DARA prompt matrices |
 | [INFORMATION_SOVEREIGNTY.md](./docs/INFORMATION_SOVEREIGNTY.md) | Autonomous monitoring, noise filtering, and personalized synthesis digests |
