@@ -147,6 +147,16 @@ One React shell. One Python backend. Red → Green visual confirmation accompani
 
 ---
 
+## Trade-offs & Reality Check (The Price of Sovereignty)
+
+Being sovereign-first is **both a strength and a constraint**—it is not a mass-market revolution:
+
+* **The Price of Sovereignty Is User-Side Complexity:** Standard cloud AI apps win on zero friction (install, sign up, use; the vendor handles uptime, updates, and scaling). A sovereign system flips that burden onto the user—you provision the Central Node, configure the mesh, and troubleshoot when something breaks.
+* **Shrinking Addressable Market:** Because most consumers will rightly choose managed convenience over self-hosting, sovereignty inherently shrinks the consumer market to privacy-first builders, homelab users, and regulated on-premise teams.
+* **Market-Structure Reference (Not Equivalence):** Think of **Linux vs. Windows/macOS** strictly as a market-structure analogy (not a claim that C.O.R.E. equals Linux). Managed platforms dominate consumer share, and Big Tech has little economic incentive to cannibalize recurring cloud SaaS subscriptions for self-hosted hardware—yet a durable niche always remains for users and teams willing to pay the complexity tax in exchange for control.
+
+---
+
 ## Status & Sovereignty
 
 ```
