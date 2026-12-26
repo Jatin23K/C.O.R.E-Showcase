@@ -18,7 +18,7 @@ To solve these problems, C.O.R.E. proposes a **strict architectural separation**
                                          │
                  ┌───────────────────────┴───────────────────────┐
                  ▼                                               ▼
-   [CONVERSATION MEMORY: dgx_ecosystem]             [KNOWLEDGE BASE: A.X.I.O.M]
+   [CONVERSATION MEMORY: Local Edge Node]           [KNOWLEDGE BASE: A.X.I.O.M]
    • Scope: LOCAL TO NODE (Not shared)              • Scope: SHARED ACROSS ALL NODES
    • Purpose: Shapes Tone & Behavior                • Purpose: Personal Library & Research
    • Data: Chat logs, voice preferences, habits     • Data: PDFs, Books, Audio, Video, Docs
@@ -65,7 +65,7 @@ Not all experiences degrade at the same rate. C.O.R.E. applies topic-specific de
 ### Zero-Knowledge Metadata-Only Sync
 To preserve total user privacy:
 1. The satellite node keeps the raw text encrypted locally.
-2. The satellite node sends **only an anonymized metadata vector** to the Central DGX Node:
+2. The satellite node sends **only an anonymized metadata vector** to the Central Node (Mac Mini class):
    ```json
    {
      "memory_id": "f83a-910c",
@@ -80,7 +80,7 @@ To preserve total user privacy:
 4. **Design goal:** Central compute optimizes lifecycle decisions without receiving private conversational content. This requires validation rather than assumption.
 
 ### Separate Applied Data Science Validation
-The separate C.O.R.E. Memory Intelligence project contains the synthetic-data A/B financial simulation across 30,000 memory records and reports a 41.46% scenario-based net cost reduction plus a chi-square result of $p = 2.22 \times 10^{-267}$. Those results should be discussed as evidence from that separate project, not as a measured deployment result for this public C.O.R.E. architecture.
+The separate C.O.R.E. Memory Intelligence project contains the 30,000-row cold-start Ebbinghaus simulation and reports an **87% relative drop in catastrophic `KEEP → BIN` deletions (29.8% → 3.8%)**, `79.6%` `BIN` precision, `84.4%` `KEEP` recall, `13.5%` safe local edge storage reclaimed per cycle, and a chi-square sanity check of $\chi^2 = 832.57$ ($p = 6.75 \times 10^{-179}$). Those results should be discussed as evidence from that separate project, not as a measured deployment result for this public C.O.R.E. architecture.
 
 ---
 
@@ -88,7 +88,7 @@ The separate C.O.R.E. Memory Intelligence project contains the synthetic-data A/
 
 While conversation memory stays local, **objective knowledge** (research papers, technical manuals, market reports, video keyframes) is managed by the **A.X.I.O.M.** RAG subsystem and shared across all satellite nodes:
 
-* **Matryoshka Adaptive Embeddings:** Proposed dynamic vector slicing (1536d → 256d) for fast pre-filtering in Qdrant; quality and latency require benchmarking.
-* **ColPali Visual Retrieval:** Proposed direct ViT patch embedding on raw PDF pages to preserve layout that OCR can lose.
-* **Role-Scoped Redis Caching:** Proposed permission-scoped caching with sub-15ms as a design target, not a measured result.
-* **RAG Triad Observability:** Proposed monitoring of Context Relevance, Groundedness, and Answer Relevance with citation mapping; a 1.00 threshold is a policy target requiring evaluation.
+* **Matryoshka Adaptive Embeddings:** Proposed dynamic vector slicing (1536d → 128d) for fast pre-filtering in Qdrant; quality and latency require benchmarking.
+* **ColPali Visual Retrieval:** Proposed direct ViT patch embedding on raw PDF pages (with 1-bit Binary Quantization + SSD rescoring) to preserve layout that OCR can lose.
+* **Role-Scoped + PolicyEpoch Redis Caching:** Proposed permission-scoped caching with O(1) PolicyEpoch invalidation and sub-15ms as a design target, not a measured result.
+* **Risk-Tiered RAG Triad Observability:** Proposed monitoring of Context Relevance, Groundedness (`≥ 0.90` target), and Answer Relevance (streaming + trailing SSE verification for Standard departments; buffered hard gate for Legal/Finance).

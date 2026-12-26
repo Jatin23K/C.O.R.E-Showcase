@@ -16,7 +16,7 @@
     * **Tier 0:** Deterministic Regex Reflex (`< 15ms` target, 0 tokens, $0 API cost).
     * **Tier 1:** Local Quantized Edge / Central-Node Model (local-first offloading on personal hardware, zero API cost).
     * **Tier 2:** Bounded Cloud Foundation LLM (invoked only when reasoning depth exceeds local capacity).
-  * **Design Goal:** Progressive local-first sovereignty across 3 phases — reducing cloud API dependency in Phase 1 via reflex/local routing, shifting routine workloads to an always-on local Central Node in Phase 2, and scaling to multi-user isolated household infrastructure in Phase 3.
+  * **Design Goal:** **Sovereignty-first AI** across 3 progressive phases — reducing cloud API dependency in Phase 1 via reflex/local routing, shifting routine workloads to an always-on local Central Node in Phase 2, and scaling to multi-user isolated household infrastructure in Phase 3.
 
 ---
 
@@ -141,7 +141,7 @@ One React shell. One Python backend. Red → Green visual confirmation accompani
 * **Mobile Client (JAMES):** Flutter · Dart · Android · Local Termux GGUF Inference
 * **Desktop Client (DAVID):** React 18 · TypeScript · Python · FastAPI · DirectML GPU Acceleration
 * **Bridge & Network:** Tailscale VPN · WireGuard Mesh Protocol · WebSocket Telemetry
-* **Memory & Storage:** SQLite (Local Node Storage) · Qdrant Vector DB (Phase 2 shared-knowledge target) · Redis (Phase 2 async-queue target)
+* **Memory & Storage:** SQLite (Local Node Storage) · Qdrant Vector DB (Phase 3 A.X.I.O.M. target) · Redis (Phase 3 PolicyEpoch cache target)
 * **Model Layer:** Provider-Agnostic Abstraction (`ModelAdapter`) · Google Gemini API · Local Ollama / GGUF
 * **Security Layer:** Ephemeral RAM Decryption Keys · Tailscale Heartbeat Verification · Zero-Knowledge Metadata Routing
 

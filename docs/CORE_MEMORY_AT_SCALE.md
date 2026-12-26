@@ -18,7 +18,7 @@ C.O.R.E. proposes a biological, mathematically governed **Two-Tier Sovereign Mem
                                          │
                  ┌───────────────────────┴───────────────────────┐
                  ▼                                               ▼
-   [CONVERSATION MEMORY: dgx_ecosystem]             [KNOWLEDGE BASE: A.X.I.O.M]
+   [CONVERSATION MEMORY: Local Edge Node]           [KNOWLEDGE BASE: A.X.I.O.M]
    • Scope: LOCAL TO NODE (Private)                 • Scope: SHARED ACROSS ALL NODES
    • Purpose: Shapes Tone & Behavior                • Purpose: Personal Library & Research
    • Data: Chat logs, voice preferences, habits     • Data: PDFs, Books, Audio, Video, Docs
@@ -59,7 +59,7 @@ class MemoryTopicTag(str, Enum):
 
 ## 3. Applied Machine Learning Lifecycle Classifier
 
-Central DGX runs a serialized Scikit-Learn `RandomForestClassifier` (`train_model.py`) that evaluates memory resonance under real-world **90% signal sparsity** (where 90% of memories have no retrieval history).
+The Central Node (Mac Mini class) runs a serialized Scikit-Learn `RandomForestClassifier` (`train_model.py`) with an asymmetric purge gate (`P(BIN) >= 0.70`) that evaluates memory resonance under real-world **90% signal sparsity** (where 90% of memories have no retrieval history).
 
 ```
 Raw Interaction ──> Feature Matrix ──> RandomForest ──> cron_decision (KEEP / DECAY / BIN)
@@ -74,7 +74,7 @@ Raw Interaction ──> Feature Matrix ──> RandomForest ──> cron_decisio
 6. `topic_tag_*`: One-hot encoded categorical vector.
 
 ### Separate Applied Data Science Evidence
-The C.O.R.E. Memory Intelligence project independently contains a synthetic-data study and financial simulation reporting a 41.46% scenario-based storage-cost reduction and a chi-square result of $p\text{-value} = 2.22 \times 10^{-267}$. Those results belong to that separate Applied Data Science project. They are not measured evidence that this public C.O.R.E. ecosystem architecture is complete or deployed.
+The C.O.R.E. Memory Intelligence project independently contains a 30,000-row cold-start Ebbinghaus simulation reporting an **87% relative drop in catastrophic `KEEP → BIN` deletions (29.8% → 3.8%)**, `79.6%` `BIN` precision, `84.4%` `KEEP` recall, `13.5%` safe local edge storage reclaimed per cycle, and a chi-square sanity check of $\chi^2 = 832.57$ ($p = 6.75 \times 10^{-179}$). Those results belong to that separate Applied Data Science project and are not measured evidence that this public C.O.R.E. ecosystem architecture is complete or deployed.
 
 ---
 
@@ -83,7 +83,7 @@ The C.O.R.E. Memory Intelligence project independently contains a synthetic-data
 The target privacy design keeps raw conversational transcripts and encryption keys within local device boundaries. Any implementation would need to verify external API handling, logs, backups, telemetry, synchronization metadata, and failure paths before making an absolute privacy claim.
 
 ```
-[SATELLITE NODE: MOBILE / PC]                 [CENTRAL DGX NODE]
+[SATELLITE NODE: MOBILE / PC]                 [CENTRAL NODE (MAC MINI CLASS)]
 ┌───────────────────────────────┐             ┌───────────────────────────────┐
 │ RAW MEMORY STORAGE (Private): │             │ ML CLASSIFIER ENGINE:         │
 │ • Actual Chat & Voice Text    │             │ • Receives Anonymized Metadata│
@@ -152,7 +152,7 @@ To prevent older preferences (e.g., $1,000 laptop budget in 2024) from conflicti
 ### 3. Vector Drift & Embedding Migration Pipeline
 To prevent historical vectors in Qdrant from breaking when embedding models are upgraded:
 1. **Decoupled Relational Storage:** Raw text and JSON metadata are canonically stored in SQLite/PostgreSQL independently of vector points.
-2. **Blue/Green Re-Indexing:** Central DGX runs an asynchronous background re-embedding batch job to build a new collection (`axiom_v2`), flipping the search pointer with zero downtime.
+2. **Blue/Green Re-Indexing:** The Central Node runs an asynchronous background re-embedding batch job to build a new collection (`axiom_v2`), flipping the search pointer with zero downtime.
 
 ---
 
@@ -206,7 +206,7 @@ Because LLMs are probabilistic, non-deterministic, and prone to hallucinations, 
 CREATE TABLE nodes (
     node_id VARCHAR(64) PRIMARY KEY,
     device_name VARCHAR(100) NOT NULL,
-    hardware_tier INT CHECK (hardware_tier IN (1, 2, 3)), -- 1: DGX/PC, 2: Mobile, 3: IoT
+    hardware_tier INT CHECK (hardware_tier IN (1, 2, 3)), -- 1: Desktop/PC, 2: Mobile, 3: Home Hub / Peripheral
     node_role VARCHAR(20) CHECK (node_role IN ('parent', 'peripheral')),
     tailscale_ip VARCHAR(45) UNIQUE NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -251,7 +251,7 @@ CREATE INDEX idx_logs_memory_id ON retrieval_logs (memory_id);
 | :--- | :--- | :--- |
 | **Storage Strategy** | Flat vector dump (Memory Pollution) | **Two-Tier Domain Isolation** (Local Behavioral $\neq$ Shared A.X.I.O.M.) |
 | **Lifecycle Model** | Infinite bloat or dumb FIFO deletion | **Mathematical Logarithmic Decay ($S(t)$) + Random Forest ML** |
-| **Storage Optimization**| 0% (Accumulates indefinitely) | **41.46% scenario reported by separate Memory Intelligence study** |
+| **Storage Optimization**| 0% (Accumulates indefinitely) | **13.5% safe local edge storage reclaimed/cycle & 3.8% KEEP→BIN FP (separate Memory Intelligence study)** |
 | **Privacy Architecture** | Plaintext cloud sync | **Zero-Knowledge Metadata-Only Sync + RAM Ephemeral Keys** |
 | **Offline Multi-Device**| Fails / Overwrites data | **Store-and-Forward Queues + Domain Authority Routing** |
 | **Fact Contradiction** | Hallucinates conflicting dates/budgets | **Temporal Recency Multiplier ($e^{-\gamma \Delta t}$) + Entity Supercedence** |
